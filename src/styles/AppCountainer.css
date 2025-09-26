@@ -1,0 +1,101 @@
+/* AppContainer.css */
+
+/* Base styles for screens */
+.screen-previous {
+  z-index: 5;
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.screen-overlay {
+  z-index: 8;
+  background-color: rgba(0, 0, 0, 0);
+  will-change: background-color;
+}
+
+.screen-current {
+  z-index: 10;
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transform: translateX(0);
+  box-shadow: none;
+}
+
+/* Animation classes for current screen */
+.screen-current.slide-in-from-right {
+  transform: translateX(100%);
+  box-shadow: -30px 0 60px rgba(0, 0, 0, 0.7);
+}
+
+.screen-current.slide-in-from-left {
+  transform: translateX(-100%);
+  box-shadow: 30px 0 60px rgba(0, 0, 0, 0.7);
+}
+
+/* When animating, apply transition */
+.screen-current.animating {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.screen-current.animating.slide-in-from-right,
+.screen-current.animating.slide-in-from-left {
+  transform: translateX(0);
+}
+
+/* Animation for previous screen - scale up */
+.screen-previous.animating.scale-up {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: scale(1.1);
+}
+
+/* Animation for overlay - fade in */
+.screen-overlay.animating.fade-in {
+  transition: background-color 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure animations are GPU accelerated */
+.screen-current,
+.screen-previous,
+.screen-overlay {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Remove box shadow after animation completes */
+.screen-current:not(.animating) {
+  transition: box-shadow 0.1s ease-out;
+  box-shadow: none !important;
+}
+
+/* Cubic bezier approximation of power2.out easing */
+@media (prefers-reduced-motion: reduce) {
+  .screen-current.animating,
+  .screen-previous.animating,
+  .screen-overlay.animating {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hardware acceleration hints */
+.animating {
+  will-change: transform, background-color, box-shadow;
+}
+
+/* Clean state when not animating */
+.screen-current:not(.animating):not(.slide-in-from-right):not(.slide-in-from-left) {
+  transform: translateX(0) translateZ(0);
+  box-shadow: none;
+}
+
+.screen-previous:not(.animating):not(.scale-up) {
+  transform: scale(1) translateZ(0);
+}
+
+.screen-overlay:not(.animating):not(.fade-in) {
+  background-color: rgba(0, 0, 0, 0);
+}

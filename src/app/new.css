@@ -1,0 +1,192 @@
+/* GPU-accelerated send button animation */
+@keyframes sendButtonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.send-button-active {
+  animation: sendButtonPress 0.15s ease-out;
+  will-change: transform;
+}
+
+/* GPU-accelerated hover effects */
+.chat-button-hover {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.chat-button-hover:hover {
+  transform: scale(1.05);
+}
+
+.chat-button-hover:active {
+  transform: scale(0.95);
+}
+
+/* GPU-accelerated input focus effects */
+.chat-input-focus {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: box-shadow, border-color;
+}
+
+.chat-input-focus:focus {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* GPU-accelerated message bubble hover */
+.message-bubble-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: box-shadow, transform;
+}
+
+.message-bubble-hover:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* GPU-accelerated online status pulse */
+@keyframes onlinePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.online-status-pulse {
+  animation: onlinePulse 2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* GPU-accelerated typing indicator */
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: typingBounce 1.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.typing-dot-2 {
+  animation: typingBounce 1.4s ease-in-out infinite 0.2s;
+  will-change: transform, opacity;
+}
+
+.typing-dot-3 {
+  animation: typingBounce 1.4s ease-in-out infinite 0.4s;
+  will-change: transform, opacity;
+}
+
+/* GPU-accelerated group hover effects */
+.message-group-hover {
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: background-color;
+}
+
+.message-group-hover:hover {
+  background-color: rgba(55, 65, 81, 0.2);
+}
+
+/* GPU-accelerated metadata opacity */
+.message-metadata {
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.6;
+  will-change: opacity;
+}
+
+.message-group-hover:hover .message-metadata {
+  opacity: 1;
+}
+
+/* GPU-accelerated avatar hover */
+.avatar-hover {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.avatar-hover:hover {
+  transform: scale(1.05);
+}
+
+/* GPU-accelerated header backdrop blur */
+.header-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  will-change: backdrop-filter;
+}
+
+/* GPU-accelerated composer backdrop blur */
+.composer-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  will-change: backdrop-filter;
+}
+
+/* GPU-accelerated gradient backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg, rgb(17, 24, 39), rgb(31, 41, 55), rgb(0, 0, 0));
+  will-change: background;
+}
+
+/* GPU-accelerated message container */
+.messages-container {
+  will-change: scroll-position;
+}
+
+/* Force hardware acceleration for mobile */
+.force-gpu {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+
+/* Optimized mobile scrolling */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  /* Remove smooth scroll behavior that might interfere */
+  /* scroll-behavior: smooth; */
+}
+
+/* GPU-accelerated focus transitions */
+.focus-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: box-shadow, border-color, background-color;
+}
+
+/* Optimized button states */
+.button-state {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, background-color, box-shadow;
+}
+
+/* GPU-accelerated icon animations */
+.icon-hover {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.icon-hover:hover {
+  transform: scale(1.1);
+}

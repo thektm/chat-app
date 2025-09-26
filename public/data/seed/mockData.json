@@ -1,0 +1,47 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "user1",
+      "email": "user1@example.com",
+      "avatar": "/avatars/user1.jpg",
+      "firstName": "John",
+      "lastName": "Doe"
+    },
+    {
+      "id": "2",
+      "username": "user2",
+      "email": "user2@example.com",
+      "avatar": "/avatars/user2.jpg",
+      "firstName": "Jane",
+      "lastName": "Smith"
+    }
+  ],
+  "chats": [
+    {
+      "id": "chat1",
+      "participants": ["1", "2"],
+      "lastMessage": {
+        "id": "msg1",
+        "chatId": "chat1",
+        "senderId": "2",
+        "content": "Hello!",
+        "createdAt": "2023-10-01T10:00:00Z",
+        "status": "read"
+      },
+      "unreadCount": 0
+    }
+  ],
+  "messages": {
+    "chat1": [
+      {
+        "id": "msg1",
+        "chatId": "chat1",
+        "senderId": "2",
+        "content": "Hello!",
+        "createdAt": "2023-10-01T10:00:00Z",
+        "status": "read"
+      }
+    ]
+  }
+}

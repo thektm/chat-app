@@ -3,13 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Dynamic viewport height fallback for mobile browsers */
+  --vh: 1vh;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +18,49 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Mobile viewport fixes */
+.app-container {
+  /* Fallback for browsers that don't support dvh */
+  height: 100vh;
+  height: 100dvh;
+  /* Ensure content doesn't scroll behind browser UI */
+  overscroll-behavior: none;
+}
+
+/* Safe area support for notched devices */
+@supports (padding: max(0px)) {
+  .app-container {
+    padding-top: max(env(safe-area-inset-top), 0px);
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+    padding-left: max(env(safe-area-inset-left), 0px);
+    padding-right: max(env(safe-area-inset-right), 0px);
+  }
+}
+
+/* JavaScript-based viewport height adjustment */
+.js-viewport-fix .app-container {
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+/* Shimmer animation for skeleton loading */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite ease-in-out;
 }
